@@ -6,6 +6,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+
+- README: dropped the pre-release "install from GitHub" notice now that
+  `guzheng-sound` is published on npm; restored the plain `npm install` and
+  pinned-CDN instructions, and added npm version/CI/license badges.
+
+## [0.1.0]
+
+Initial guzheng Web Audio engine: plucked notes, press-bends, tremolo (摇指),
+vibrato, and glissando (花指).
+
 ### Added
 
 - Public numeric-input validation across the API: `standardTuning` rejects
@@ -28,15 +41,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Hostile numeric options (`NaN`/`Infinity`) can no longer reach the Web Audio
   layer; every value is normalized and clamped at the boundary.
 
-### Changed
+### Demo
 
-- Demo controls are keyboard-activatable and each carries an accessible name
+- Controls are keyboard-activatable and each carries an accessible name
   ("String N, pitch"); improved control-boundary contrast.
 
-## [0.1.0]
-
-- Initial guzheng Web Audio engine: plucked notes, press-bends, tremolo (摇指),
-  vibrato, and glissando (花指).
-
-[Unreleased]: https://github.com/ericphamhoangdev/guzheng-sound/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ericphamhoangdev/guzheng-sound/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ericphamhoangdev/guzheng-sound/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ericphamhoangdev/guzheng-sound/releases/tag/v0.1.0

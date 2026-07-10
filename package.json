@@ -1,6 +1,6 @@
 {
   "name": "guzheng-sound",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tiny dependency-free Web Audio engine that makes the browser sound like a guzheng (古筝): plucked notes, press-bends, tremolo, vibrato and glissando.",
   "keywords": [
     "guzheng",
