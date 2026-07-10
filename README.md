@@ -1,5 +1,9 @@
 # guzheng-sound
 
+[![npm version](https://img.shields.io/npm/v/guzheng-sound.svg)](https://www.npmjs.com/package/guzheng-sound)
+[![CI](https://github.com/ericphamhoangdev/guzheng-sound/actions/workflows/ci.yml/badge.svg)](https://github.com/ericphamhoangdev/guzheng-sound/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/npm/l/guzheng-sound.svg)](LICENSE)
+
 A tiny, **dependency-free** Web Audio engine that makes the browser sound like a
 **guzheng** (古筝). It uses [Karplus–Strong](https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis)
 plucked-string synthesis — no samples, no network, ~5&nbsp;KB gzip (ESM build) —
@@ -13,26 +17,17 @@ and supports the techniques that make a guzheng a guzheng:
 
 Ships as ESM **and** CommonJS with TypeScript types. It targets any browser with
 the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
-(all current Chromium, Firefox, and WebKit browsers); a published, CI-tested
-support matrix will land with the first release. Use it in plain HTML, React,
-Vue, Svelte, or any bundler.
+(all current Chromium, Firefox, and WebKit browsers); a CI-tested browser matrix
+is tracked for a future release. Use it in plain HTML, React, Vue, Svelte, or
+any bundler.
 
 ## Install
-
-> **Status: pre-release.** `guzheng-sound` is not on the npm registry yet. Until
-> the first release is published, install it straight from GitHub:
->
-> ```sh
-> npm install github:ericphamhoangdev/guzheng-sound
-> ```
-
-Once published, the usual install will work:
 
 ```sh
 npm install guzheng-sound
 ```
 
-…as will a pinned CDN import, no build step (available after the first npm publish):
+Or straight from a CDN, no build step:
 
 ```html
 <script type="module">
