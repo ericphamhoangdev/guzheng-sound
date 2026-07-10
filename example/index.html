@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT — Copyright (c) 2026 ericphamhoangdev -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>guzheng-sound demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #0b0d12;
+        color: #e9e4d6;
+        margin: 0;
+        padding: 24px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .strings {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin: 16px 0;
+      }
+      .strings button {
+        width: 34px;
+        height: 90px;
+        border: 1px solid #8a94a8;
+        border-radius: 8px;
+        background: #171d27;
+        color: #f0d488;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .strings button:active {
+        background: #2a3242;
+      }
+      button:focus-visible {
+        outline: 3px solid #7cc7ff;
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 8px 0;
+      }
+      .row button {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #8a94a8;
+        background: #171d27;
+        color: #e9e4d6;
+        cursor: pointer;
+      }
+      label {
+        font-size: 13px;
+        color: #9aa0ad;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>古筝 guzheng-sound — click a string</h1>
+
+    <label><input type="checkbox" id="bend" /> press-bend (+1 semitone)</label>
+    &nbsp;&nbsp;
+    <label><input type="checkbox" id="vibrato" /> vibrato</label>
+
+    <div class="strings" id="strings"></div>
+
+    <div class="row">
+      <button id="gliss-up">✨ Glissando up</button>
+      <button id="gliss-down">✨ Glissando down</button>
+      <button id="trem">〰️ Tremolo middle (2s)</button>
+    </div>
+
+    <!-- Run `npm run build` first, then open this file with a local server. -->
+    <script type="module">
+      import { Guzheng } from "../dist/esm/index.js";
+
+      const gz = new Guzheng();
+      const bend = document.getElementById("bend");
+      const vibrato = document.getElementById("vibrato");
+
+      const opts = () => ({
+        bend: bend.checked ? 1 : 0,
+        vibrato: vibrato.checked
+      });
+
+      const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+      const midiToName = (midi) => NOTE_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+
+      const container = document.getElementById("strings");
+      for (let i = 0; i < gz.stringCount; i += 1) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+        const pitch = midiToName(gz.tuning[i]);
+        // Accessible name carries the string number *and* its pitch, not just "1".
+        btn.setAttribute("aria-label", `String ${i + 1}, ${pitch}`);
+        btn.title = `String ${i + 1} — ${pitch}`;
+        // Use "click" so keyboard activation (Enter/Space) works too, not just pointer.
+        btn.addEventListener("click", () => gz.pluck(i, opts()));
+        container.appendChild(btn);
+      }
+
+      document.getElementById("gliss-up").addEventListener("click", () => gz.glissando(0, gz.stringCount - 1));
+      document.getElementById("gliss-down").addEventListener("click", () => gz.glissando(gz.stringCount - 1, 0));
+      document.getElementById("trem").addEventListener("click", () =>
+        gz.tremolo(Math.floor(gz.stringCount / 2), { durationMs: 2000 })
+      );
+    </script>
+  </body>
+</html>

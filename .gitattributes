@@ -1,0 +1,8 @@
+# Normalize line endings to LF on checkin; let Git handle working-tree EOL.
+* text=auto eol=lf
+
+# Binary / generated files should not be diffed or eol-normalized.
+*.tgz binary
+
+# Keep generated declaration/source maps out of language stats and diffs.
+dist/** linguist-generated=true
