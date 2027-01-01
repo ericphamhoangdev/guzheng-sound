@@ -4,6 +4,8 @@
 [![CI](https://github.com/ericphamhoangdev/guzheng-sound/actions/workflows/ci.yml/badge.svg)](https://github.com/ericphamhoangdev/guzheng-sound/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/npm/l/guzheng-sound.svg)](LICENSE)
 
+By [Eric Pham Hoang](https://www.ericphamhoang.com/?utm_source=github&utm_medium=referral)
+
 A tiny, **dependency-free** Web Audio engine that makes the browser sound like a
 **guzheng** (古筝). It uses [Karplus–Strong](https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis)
 plucked-string synthesis — no samples, no network, ~5&nbsp;KB gzip (ESM build) —

@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- README: a "By Eric Pham Hoang" line that links to the maker's website.
+
 ## [0.1.1]
 
 ### Changed
